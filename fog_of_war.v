@@ -44,8 +44,10 @@ fn init(mut app App) {
 	mut desc := sapp.create_desc()
 	gfx.setup(&desc)
 
-	vertices := [Vertex{-0.5, -0.5, 0.0}, Vertex{0.5, -0.5, 0.0},
-		Vertex{0.0, 0.5, 0.0}]
+	vertices := [
+		Vertex{-1, -1, 0.0}, Vertex{-1, 1, 0.0}, Vertex{1, 1, 0.0}, 
+		Vertex{-1, -1, 0.0}, Vertex{1, 1, 0.0},  Vertex{1, -1, 0.0}
+	]
 	size := u32(vertices.len) * sizeof(Vertex)
 	vertex_buffer_desc := &gfx.BufferDesc{
 		size:  size
@@ -99,7 +101,7 @@ fn frame(mut app App) {
 	}
 	gfx.apply_uniforms(.fs, C.SLOT_fs_params, data)
 
-	gfx.draw(vs_in_position_loc, 3, 1)
+	gfx.draw(vs_in_position_loc, 6, 1)
 	gfx.end_pass()
 	gfx.commit()
 }
