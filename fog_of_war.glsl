@@ -1,21 +1,36 @@
 #version 330 core
 @vs vs
-layout (location = 0) in vec3 position;
+in vec3 position;
+
+out vec4 aPos;
 
 void main() {
 	gl_Position = vec4(position, 1.0);
+	aPos.xy = position.xy;
 }
 @end
 
 @fs fs
-layout (binding = 0) uniform fs_params {
-	vec4 our_color;
+
+uniform fs_params {
+	vec2 iResolution;
+	vec2 pos;
+	float radius;
 };
+
+in vec4 aPos;
 
 out vec4 FragColor;
 
 void main() {
-	FragColor = our_color;
+	vec2 uv = aPos.xy;
+	uv.x *= iResolution.x / iResolution.y;
+
+	if (length(uv.xy - pos) <= radius){
+		FragColor = vec4(0, 0, 1, 1);
+	} else{
+		FragColor = vec4(uv.xy/2 + 0.5, 0, 1);
+	}
 }
 
 @end

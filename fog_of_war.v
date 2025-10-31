@@ -1,7 +1,6 @@
 module main 
 import sokol.sapp
 import sokol.gfx
-import math
 import time
 
 #include "@VMODROOT/fog_of_war.h" # # It should be generated with `v shader fog_of_war.glsl`
@@ -15,6 +14,9 @@ const start = time.now()
 @[heap]
 struct App {
 mut:
+	win_height	f32
+	win_width   f32
+
 	bindings    gfx.Bindings
 	pipeline    gfx.Pipeline
 	pass_action gfx.PassAction
@@ -41,6 +43,9 @@ fn main() {
 }
 
 fn init(mut app App) {
+	app.win_width 		= sapp.width()
+	app.win_height 		= sapp.height()
+
 	mut desc := sapp.create_desc()
 	gfx.setup(&desc)
 
@@ -81,6 +86,9 @@ fn init(mut app App) {
 }
 
 fn event(mut e sapp.Event, mut app App) {
+	app.win_width 		= sapp.width()
+	app.win_height 		= sapp.height()
+	
 	if e.type == .key_down {
 		if e.key_code == .escape {
 			sapp.request_quit()
@@ -94,7 +102,7 @@ fn frame(mut app App) {
 	gfx.apply_pipeline(app.pipeline)
 	gfx.apply_bindings(app.bindings)
 
-	uniform := [f32(0.0), f32(math.sin((time.now() - start).seconds())) / 2.0 + 0.5, 0.0, 1.0]
+	uniform := [app.win_width, app.win_height, 0.0, 0.0,/**/ 0.5, 0.0, 0.0, 0.0]
 	data := gfx.Range{
 		ptr:  uniform.data
 		size: sizeof(f32) * u32(uniform.len)
