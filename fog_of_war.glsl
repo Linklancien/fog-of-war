@@ -15,6 +15,7 @@ void main() {
 uniform fs_params {
 	vec2 iResolution;
 	vec2 pos;
+	vec3 color;
 	float radius;
 };
 
@@ -27,9 +28,13 @@ void main() {
 	uv.x *= iResolution.x / iResolution.y;
 
 	if (length(uv.xy - pos) <= radius){
-		FragColor = vec4(0, 0, 1, 1);
-	} else{
-		FragColor = vec4(0.0, 0.0, 0.0, 1.0);
+		FragColor = vec4(color, 1);
+	}
+	else if (FragColor != vec4(0.0, 0.0, 0.0, 0.0)){
+		FragColor = FragColor;
+	}
+	else{
+		FragColor = vec4(0.0, 0.0, 0.0, 0.0);
 	}
 }
 
