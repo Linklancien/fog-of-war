@@ -29,7 +29,7 @@ void main() {
 	if (length(uv.xy - pos) <= radius){
 		FragColor = vec4(0, 0, 1, 1);
 	} else{
-		FragColor = vec4(uv.xy/2 + 0.5, 0, 1);
+		FragColor = vec4(0.0, 0.0, 0.0, 1.0);
 	}
 }
 

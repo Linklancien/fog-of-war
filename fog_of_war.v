@@ -99,17 +99,59 @@ fn event(mut e sapp.Event, mut app App) {
 fn frame(mut app App) {
 	pass := sapp.create_default_pass(app.pass_action)
 	gfx.begin_pass(pass)
-	gfx.apply_pipeline(app.pipeline)
-	gfx.apply_bindings(app.bindings)
+	// SOlO
+	// gfx.apply_pipeline(app.pipeline)
+	// gfx.apply_bindings(app.bindings)
 
-	uniform := [app.win_width, app.win_height, 0.0, 0.0,/**/ 0.5, 0.0, 0.0, 0.0]
-	data := gfx.Range{
-		ptr:  uniform.data
-		size: sizeof(f32) * u32(uniform.len)
+	// uniform := [app.win_width, app.win_height, 0.0, 0.0,/**/ 0.5, 0.0, 0.0, 0.0]
+	// data := gfx.Range{
+	// 	ptr:  uniform.data
+	// 	size: sizeof(f32) * u32(uniform.len)
+	// }
+	// gfx.apply_uniforms(.fs, C.SLOT_fs_params, data)
+
+	// gfx.draw(vs_in_position_loc, 6, 1)
+	// Mutl
+	for i in 0..2{
+		gfx.apply_pipeline(app.pipeline)
+		gfx.apply_bindings(app.bindings)
+
+		uniform := [app.win_width, app.win_height, 0.0 + i, 0.0,/**/ 0.5, 0.0, 0.0, 0.0]
+		data := gfx.Range{
+			ptr:  uniform.data
+			size: sizeof(f32) * u32(uniform.len)
+		}
+		gfx.apply_uniforms(.fs, C.SLOT_fs_params, data)
+
+		gfx.draw(vs_in_position_loc, 6, 1)
 	}
-	gfx.apply_uniforms(.fs, C.SLOT_fs_params, data)
 
-	gfx.draw(vs_in_position_loc, 6, 1)
+	// Mult: bzr
+	// init := [app.win_width, app.win_height, 0.0, 0.0,/**/ 0.5, 0.0, 0.0, 0.0]
+	// init_size := sizeof(init)
+	// bufdesc := gfx.BufferDesc{
+	// 	size: init_size
+	// 	usage: gfx.Usage.stream
+	// }
+	// mut buf := gfx.make_buffer(&bufdesc)
+	// // panic(gfx.query_buffer_defaults(buf))
+
+	// mut bindings := gfx.Bindings{}
+
+
+	// for i in 0 .. 1 {
+	// 	data := [app.win_width, app.win_height, i/2, 0.0,/**/ 0.5, 0.0, 0.0, 0.0]
+	// 	num_bytes := sizeof(data)
+	// 	offset := gfx.append_buffer(buf, &gfx.Range{ptr:&data, size:num_bytes })
+	// 	gfx.apply_pipeline(app.pipeline)
+	// 	bindings.vertex_buffer_offsets[0] = offset
+	// 	gfx.apply_bindings(app.bindings)
+	// 	gfx.apply_uniforms(buf)
+	// 	gfx.draw(vs_in_position_loc, 6, 1)
+	// }
+
+
+	
 	gfx.end_pass()
 	gfx.commit()
 }
